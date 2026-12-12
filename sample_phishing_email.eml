@@ -1,0 +1,37 @@
+Received: from mail-gw.suspicious-host.example (unknown [203.0.113.45])
+	by mx.victim-mail.example with ESMTP id 4f8a21c
+	for <intern.user@victim-mail.example>; Sat, 12 Dec 2026 03:14:22 +0000
+Received: from localhost (localhost [127.0.0.1])
+	by mail-gw.suspicious-host.example with SMTP; Sat, 12 Dec 2026 03:14:19 +0000
+Authentication-Results: mx.victim-mail.example;
+	spf=fail (sender IP is 203.0.113.45) smtp.mailfrom=securebank-alerts.example;
+	dkim=none;
+	dmarc=fail action=none header.from=securebank.example
+From: "SecureBank Support" <support@securebank-alerts.example>
+Reply-To: helpdesk.recovery@free-mailbox.example
+To: intern.user@victim-mail.example
+Subject: URGENT!! Your account will be SUSPENDED in 24 hrs - Verify Now
+Date: Sat, 12 Dec 2026 08:44:10 +0530
+Message-ID: <20261212031410.7F3A@mail-gw.suspicious-host.example>
+Return-Path: <bounce@mailer-x9.suspicious-host.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+X-Mailer: PHPMailer 5.2.1
+
+<html>
+<body>
+<p>Dear Valued Customer,</p>
+<p><b>URGENT ACTION REQUIRED!!</b></p>
+<p>We have detected unusual activity on you account. Your account will be
+<b>permanently suspended within 24 hours</b> unless you verify your identity
+immediatly. Failure to do so will result in legal action and loss of all funds.</p>
+<p>Click the link below to confirm your login details:</p>
+<p><a href="http://securebank-login-verify.example/secure/login.php?id=88213">
+https://www.securebank.example/account/verify</a></p>
+<p>Please also open the attached file <b>Account_Statement.pdf.exe</b> for details
+of the suspicious transactions.</p>
+<p>Provide your username, password, card number and OTP to restore access.</p>
+<p>Thank you for you cooperation.<br>
+SecureBank Security Team</p>
+</body>
+</html>

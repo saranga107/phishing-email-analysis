@@ -1,0 +1,44 @@
+============================================================
+PHISHING EMAIL ANALYSIS: sample_phishing_email.eml
+============================================================
+
+[Sender]
+ From        : SecureBank Support <support@securebank-alerts.example>
+ Reply-To    : helpdesk.recovery@free-mailbox.example
+ Return-Path : <bounce@mailer-x9.suspicious-host.example>
+
+[Authentication-Results]
+ mx.victim-mail.example;	spf=fail (sender IP is 203.0.113.45) smtp.mailfrom=securebank-alerts.example;	dkim=none;	dmarc=fail action=none header.from=securebank.example
+
+[Received hops] 2
+  - from mail-gw.suspicious-host.example (unknown [203.0.113.45]) by mx.victim-mail.example with ESMTP id 4f8a21c 
+  - from localhost (localhost [127.0.0.1]) by mail-gw.suspicious-host.example with SMTP; Sat, 12 Dec 2026 03:14:19
+
+[Links]
+ href : http://securebank-login-verify.example/secure/login.php?id=88213
+ text : https://www.securebank.example/account/verify
+
+[Attachments mentioned] ['Account_Statement.pdf.exe']
+
+============================================================
+INDICATORS FOUND: 17
+============================================================
+ 1. [Spoofing] Reply-To domain (free-mailbox.example) differs from From domain (securebank-alerts.example)
+ 2. [Spoofing] Return-Path domain (mailer-x9.suspicious-host.example) differs from From domain (securebank-alerts.example)
+ 3. [Spoofing] Display name 'SecureBank Support' paired with look-alike domain 'securebank-alerts.example'
+ 4. [Header] SPF result = FAIL
+ 5. [Header] DKIM result = NONE
+ 6. [Header] DMARC result = FAIL
+ 7. [Header] Received header shows an 'unknown' (no reverse DNS) originating host
+ 8. [Header] Bulk mailer library in X-Mailer: PHPMailer 5.2.1
+ 9. [Social engineering] Urgent/threatening language: action required, failure to, immediatly, legal action, permanently, suspended, urgent, verify now, within 24 hours
+10. [Social engineering] Excessive capitals / exclamation marks in subject
+11. [Social engineering] Generic greeting instead of the recipient's name
+12. [Social engineering] Requests sensitive data: card number, otp, password, username
+13. [Link] Mismatched URL: shows 'https://www.securebank.example/account/verify' but goes to 'http://securebank-login-verify.example/secure/login.php?id=88213'
+14. [Link] Non-HTTPS link: http://securebank-login-verify.example/secure/login.php?id=88213
+15. [Link] Credential-style URL on a different domain: securebank-login-verify.example
+16. [Attachment] Dangerous / double extension: Account_Statement.pdf.exe
+17. [Language] Spelling/grammar errors: you account, immediatly, you cooperation
+
+VERDICT: HIGH RISK - PHISHING (17 indicators)
